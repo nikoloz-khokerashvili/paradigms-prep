@@ -6,7 +6,7 @@ The rules are the same as in `0 ski/README.md`: the arguments start at `0(sp)`.
 
 - **Write `AskingQuestions` too.** `BeginCalm` calls it, so the `BEGIN_CALM` tests only work when both are written.
 - **`return &heroes;`** returns the address of the parameter itself, so the place on the stack where `heroes` is.
-- **`a` and `c`** never get a starting value, and nothing uses `a`, `b` or `c` later. Translate those lines anyway, but the tests can't check them.
+- **`a` and `c`** never get a starting value, and nothing uses `a`, `b` or `c` later. Translate those lines anyway and keep all three on the stack: the tests check them.
 
 In Lasa's file the name `BeginCalm` was broken by a paste (`Begiaddi sp, sp, 4nCalm`). It is fixed here.
 

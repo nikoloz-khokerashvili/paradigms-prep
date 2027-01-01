@@ -4,7 +4,7 @@
 
 There are no functions here. Each number is a small separate exercise, and the comment above it says where every variable is on the stack. Keep `sp` where it is, and write your code under `implement`.
 
-In 6, `i` is 10 at the end no matter what, so the test can't check your `if`. Look at that one yourself.
+6 and 7 are split into two parts (a and b), so that every line can be tested.
 
 ## How to run
 

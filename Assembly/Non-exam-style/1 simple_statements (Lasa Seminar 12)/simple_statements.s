@@ -1,5 +1,6 @@
 # Simple statements, from handout 13 (Lasa, seminar 12)
 # Every number below is a separate exercise: translate the C lines in the comment.
+# 6 and 7 are split into two parts, so that every line can be tested.
 # The variables already have a place on the stack, and it is written above each one.
 # Keep sp where it is. You can use any registers.
 # Run: java -jar ../venus.jar simple_statements.s
@@ -7,6 +8,7 @@
 
 .data
 pi: .float 3.14159
+test_6a_round: .word 0
 test_name_1: .string "[1: i] result="
 test_name_2: .string "[2: ch, 1 byte] result="
 test_name_3: .string "[3: ch, 1 byte] result="
@@ -15,11 +17,14 @@ test_name_5: .string "[4: i] result="
 test_name_6: .string "[4: ch, 1 byte] result="
 test_name_7: .string "[5: f] result="
 test_name_8: .string "[5: i] result="
-test_name_9: .string "[6: i] result="
-test_name_10: .string "[7: ch, 1 byte] result="
-test_name_11: .string "[7: i] result="
-test_name_12: .string "[8: x.e, 1 byte] result="
-test_name_13: .string "[8: x.f, 2 bytes] result="
+test_name_9: .string "[6a: i, when i was 21] result="
+test_name_10: .string "[6a: i, when i was -7] result="
+test_name_11: .string "[6b: i] result="
+test_name_12: .string "[7a: ch, 1 byte] result="
+test_name_13: .string "[7a: i after the loop] result="
+test_name_14: .string "[7b: i] result="
+test_name_15: .string "[8: x.e, 1 byte] result="
+test_name_16: .string "[8: x.f, 2 bytes] result="
 
 .text
 main:
@@ -154,54 +159,94 @@ main:
     addi sp, sp, 8
 
 
-# =================== 6 ===================
+# =================== 6a ===================
 #   int i;
 #
 #   if (i >= 0)
 #       i *= 2;
-#   i = 10;
 #
-# i is at 0(sp), and it is already 21
+# i is at 0(sp). Your code runs twice: first with i = 21, then with i = -7
     addi sp, sp, -4
     li   t0, 21
+test_6a_again:
     sw   t0, 0(sp)
-########## implement 6 here ##########
+########## implement 6a here ##########
     # write your solution here
 
 
-########## test 6, do not change ##########
+########## test 6a, do not change ##########
+    lw   a1, 0(sp)
+    la   t0, test_6a_round
+    lw   t1, 0(t0)
+    bne  t1, x0, test_6a_second
+    li   t1, 1
+    sw   t1, 0(t0)
+    li   a2, 42
+    la   a0, test_name_9
+    call test_check
+    li   t0, -7
+    j    test_6a_again
+test_6a_second:
+    li   a2, -7
+    la   a0, test_name_10
+    call test_check
+
+
+# =================== 6b ===================
+#   i = 10;
+#
+# i is still at 0(sp)
+########## implement 6b here ##########
+    # write your solution here
+
+
+########## test 6b, do not change ##########
     lw   a1, 0(sp)
     li   a2, 10
-    la   a0, test_name_9
+    la   a0, test_name_11
     call test_check
     addi sp, sp, 4
 
 
-# =================== 7 ===================
+# =================== 7a ===================
 #   char ch;
 #   int i;
 #
 #   for (i = 0; i < 10; i++)
 #       ch = 'a';
-#   i = 25;
 #
 # i is at 0(sp), ch is at 4(sp)
     addi sp, sp, -8
     li   t0, 0x58585858
     sw   t0, 0(sp)
     sw   t0, 4(sp)
-########## implement 7 here ##########
+########## implement 7a here ##########
     # write your solution here
 
 
-########## test 7, do not change ##########
+########## test 7a, do not change ##########
     lw   a1, 4(sp)
     li   a2, 0x58585861
-    la   a0, test_name_10
+    la   a0, test_name_12
     call test_check
     lw   a1, 0(sp)
+    li   a2, 10
+    la   a0, test_name_13
+    call test_check
+
+
+# =================== 7b ===================
+#   i = 25;
+#
+# i is still at 0(sp)
+########## implement 7b here ##########
+    # write your solution here
+
+
+########## test 7b, do not change ##########
+    lw   a1, 0(sp)
     li   a2, 25
-    la   a0, test_name_11
+    la   a0, test_name_14
     call test_check
     addi sp, sp, 8
 
@@ -232,11 +277,11 @@ main:
 ########## test 8, do not change ##########
     lw   a1, 4(sp)
     li   a2, 0x41585858
-    la   a0, test_name_12
+    la   a0, test_name_15
     call test_check
     lw   a1, 8(sp)
     li   a2, 0x58581170
-    la   a0, test_name_13
+    la   a0, test_name_16
     call test_check
     addi sp, sp, 12
 

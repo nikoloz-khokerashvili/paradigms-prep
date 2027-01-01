@@ -51,9 +51,9 @@ int main(void) {
     {
         int i;
 
-        if (i >= 0)
+        if (i >= 0)     // 6a
             i *= 2;
-        i = 10;
+        i = 10;         // 6b
     }
 
     // 7
@@ -61,9 +61,9 @@ int main(void) {
         char ch;
         int i;
 
-        for (i = 0; i < 10; i++)
+        for (i = 0; i < 10; i++)     // 7a
             ch = 'a';
-        i = 25;
+        i = 25;                      // 7b
     }
 
     // 8
